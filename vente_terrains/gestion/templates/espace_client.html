@@ -1,0 +1,125 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block content %}
+{% if messages %}
+        <div class="mb-4">
+          {% for message in messages %}
+          <div class="
+          {% if message.tags %}
+            {% if 'error' in message.tags %}
+              bg-red-100 text-red-700
+            {% elif 'success' in message.tags %}
+              bg-green-100 text-green-700
+            {% elif 'info' in message.tags %}
+              bg-blue-100 text-blue-700
+            {% else %}
+              bg-gray-100 text-gray-700
+            {% endif %}
+          {% endif %}
+          border border-gray-300 rounded px-4 py-3
+        ">
+            {{ message }}
+          </div>
+          {% endfor %}
+        </div>
+        {% endif %}
+<div class="container mx-auto py-10 px-4 grid grid-cols-1 md:grid-cols-4 gap-6">
+
+    <!-- Sidebar -->
+    <aside class="bg-white rounded-xl shadow p-4 space-y-4">
+        <div class="text-center">
+            {% if profil.photo %}
+                <img src="{{ profil.photo.url }}" alt="Photo de profil de {{ profil.utilisateur.get_full_name }}" class="w-24 h-24 rounded-full mx-auto object-cover mb-2">
+            {% else %}
+                <img src="{% static 'images/default_user.png' %}" alt="Photo par défaut" class="w-24 h-24 rounded-full mx-auto object-cover mb-2">
+            {% endif %}
+            <h2 class="font-semibold">{{ profil.utilisateur.first_name }} {{ profil.utilisateur.last_name }}</h2>
+            <p class="text-sm text-gray-500">{{ profil.utilisateur.email }}</p>
+        </div>
+        <nav aria-label="Navigation du profil" class="space-y-2">
+    <a href="#profil" class="block text-sm font-medium text-green-700 hover:underline focus:outline-none focus:ring-2 focus:ring-green-600 {% if active_section == 'profil' %}underline font-bold{% endif %}">Mon profil</a>
+    <a href="#reservations" class="block text-sm font-medium text-green-700 hover:underline focus:outline-none focus:ring-2 focus:ring-green-600 {% if active_section == 'reservations' %}underline font-bold{% endif %}">Mes demandes</a>
+    <a href="#favoris" class="block text-sm font-medium text-green-700 hover:underline focus:outline-none focus:ring-2 focus:ring-green-600 {% if active_section == 'favoris' %}underline font-bold{% endif %}">Mes favoris</a>
+    <a href="#commentaires" class="block text-sm font-medium text-green-700 hover:underline focus:outline-none focus:ring-2 focus:ring-green-600 {% if active_section == 'commentaires' %}underline font-bold{% endif %}">Mes commentaires</a>
+</nav>
+
+    </aside>
+
+    <!-- Contenu -->
+    <section class="md:col-span-3 space-y-8">
+
+        <!-- Profil -->
+        <div id="profil" class="bg-white rounded-xl shadow p-6">
+            <h3 class="text-lg font-bold mb-4">Informations personnelles</h3>
+            <p><strong>Nom :</strong> {{ profil.utilisateur.get_full_name }}</p>
+            <p><strong>Email :</strong> {{ profil.utilisateur.email }}</p>
+            <p><strong>Téléphone :</strong> {{ profil.telephone }}</p>
+            <a href="{% url 'modifier_profil' %}" class="inline-block mt-4 px-4 py-2 bg-green-600 text-white text-sm rounded hover:bg-green-700 uppercase font-semibold focus:outline-none focus:ring-2 focus:ring-green-600">Modifier</a>
+        </div>
+
+        <!-- Réservations -->
+        <div id="reservations" class="bg-white rounded-xl shadow p-6">
+            <h3 class="text-lg font-bold mb-4">Mes demandes</h3>
+            {% if reservations %}
+                <table class="w-full text-sm">
+                    <thead>
+                        <tr class="border-b text-left">
+                            <th class="py-2">Terrain</th>
+                            <th class="py-2">Date</th>
+                            <th class="py-2">Statut</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for r in reservations %}
+                        <tr class="border-b">
+                            <td class="py-2">{{ r.terrain.titre }}</td>
+                            <td class="py-2">{{ r.date_reservation|date:"d/m/Y" }}</td>
+                            <td class="py-2">{{ r.get_statut_display }}</td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            {% else %}
+                <p>Aucune réservation pour le moment.</p>
+            {% endif %}
+        </div>
+
+        <!-- Favoris -->
+        <div id="favoris" class="bg-white rounded-xl shadow p-6">
+            <h3 class="text-lg font-bold mb-4">Mes favoris</h3>
+            {% if favoris %}
+                <div class="grid md:grid-cols-2 gap-4">
+                    {% for fav in favoris %}
+                        <div class="border rounded-lg p-3">
+                            <h4 class="font-semibold">{{ fav.terrain.titre }}</h4>
+                            <p class="text-sm text-gray-500">{{ fav.terrain.localisation }}</p>
+                            <a href="{% url 'detail_terrain' fav.terrain.slug %}" class="text-green-600 text-sm hover:underline focus:outline-none focus:ring-2 focus:ring-green-600">Voir</a>
+                        </div>
+                    {% endfor %}
+                </div>
+            {% else %}
+                <p>Pas encore de favoris.</p>
+            {% endif %}
+        </div>
+
+        <!-- Commentaires -->
+        <div id="commentaires" class="bg-white rounded-xl shadow p-6">
+            <h3 class="text-lg font-bold mb-4">Mes commentaires</h3>
+            {% if commentaires %}
+                <ul class="space-y-2">
+                    {% for com in commentaires %}
+                        <li class="border p-3 rounded">
+                            <p class="text-sm">{{ com.contenu }}</p>
+                            <p class="text-xs text-gray-500">Posté le {{ com.date|date:"d M Y à H:i" }}</p>
+                        </li>
+                    {% endfor %}
+                </ul>
+            {% else %}
+                <p>Aucun commentaire encore.</p>
+            {% endif %}
+        </div>
+    </section>
+
+</div>
+{% endblock %}

@@ -1,0 +1,125 @@
+{% extends "base.html" %}
+{% load static %}
+{% load humanize %}
+
+{% block title %}{{ terrain.titre }} - Détail du terrain{% endblock %}
+
+{% block content %}
+{% if messages %}
+        <div class="mb-4">
+          {% for message in messages %}
+          <div class="
+          {% if message.tags %}
+            {% if 'error' in message.tags %}
+              bg-red-100 text-red-700
+            {% elif 'success' in message.tags %}
+              bg-green-100 text-green-700
+            {% elif 'info' in message.tags %}
+              bg-blue-100 text-blue-700
+            {% else %}
+              bg-gray-100 text-gray-700
+            {% endif %}
+          {% endif %}
+          border border-gray-300 rounded px-4 py-3
+        ">
+            {{ message }}
+          </div>
+          {% endfor %}
+        </div>
+        {% endif %}
+
+<section class="bg-white py-10">
+  <div class="container mx-auto px-4 grid grid-cols-1 md:grid-cols-3 gap-8">
+
+    <!-- Galerie / images -->
+    <div class="md:col-span-2">
+      <div class="relative">
+        {% if terrain.images.all %}
+        {% if terrain.images.all|length > 0 %}
+        <div class="flex space-x-4 overflow-x-auto">
+          {% for image in terrain.images.all %}
+          <img src="{{ image.image.url }}" alt="Photo terrain {{ forloop.counter }}"
+            class="h-72 rounded-lg shadow-sm object-cover">
+          {% endfor %}
+        </div>
+        {% else %}
+        <img src="{% static 'images/no-image.jpg' %}" alt="Aucune image" class="h-72 w-full rounded-lg object-cover">
+        {% endif %}
+        {% else %}
+        <img src="{% static 'images/no-image.jpg' %}" alt="Aucune image" class="h-72 w-full rounded-lg object-cover">
+        {% endif %}
+      </div>
+
+      <!-- Description -->
+      <div class="mt-6">
+        <h1 class="text-2xl font-bold text-gray-800 mb-2">{{ terrain.titre }}</h1>
+        <p class="text-gray-600">{{ terrain.description|safe }}</p>
+
+        <!-- Caractéristiques -->
+        <div class="mt-6 grid grid-cols-1 sm:grid-cols-2 gap-4 text-gray-800">
+          <div><strong>📏 Superficie :</strong> {{ terrain.superficie }} m²</div>
+          <div><strong>📜 Statut juridique :</strong> {{ terrain.statut_juridique }}</div>
+          <div><strong>📌 Statut :</strong>
+            {% if terrain.statut == 'disponible' %}
+            <span class="text-green-600 font-semibold">Disponible</span>
+            {% elif terrain.statut == 'reserve' %}
+            <span class="text-yellow-600 font-semibold">Réservé</span>
+            {% elif terrain.statut == 'vendu' %}
+            <span class="text-red-600 font-semibold">Vendu</span>
+            {% else %}
+            <span>{{ terrain.statut }}</span>
+            {% endif %}
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Colonne droite : actions -->
+    <div>
+      <div class="bg-gray-50 p-6 rounded-lg shadow-md">
+        <div class="text-xl font-bold text-gray-800 mb-2">💰 Prix</div>
+        <div class="text-2xl text-green-700 font-bold mb-4">{{ terrain.prix|intcomma }} FCFA</div>
+
+        <a href="{% url 'faire_demande' terrain.slug %}"
+          class="block text-center bg-green-700 text-white py-2 rounded-md hover:bg-green-800 transition">
+          Faire une demande
+        </a>
+
+
+       <form method="POST" action="{% url 'ajouter_favori' terrain.slug %}">
+  {% csrf_token %}
+  <button type="submit" class="mt-4 w-full text-center border border-gray-300 text-gray-700 py-2 rounded-md hover:bg-gray-100">
+    ❤️ Ajouter aux favoris
+  </button>
+</form>
+
+        <!-- Google Map non affichée car pas de latitude/longitude dans le modèle -->
+      </div>
+
+      <!-- Partage réseaux sociaux -->
+      <div class="mt-6">
+        <p class="text-gray-700 font-semibold mb-2">Partager ce terrain :</p>
+        <div class="flex space-x-3">
+          <a href="https://www.facebook.com/sharer/sharer.php?u={{ request.build_absolute_uri }}" target="_blank"
+            class="text-blue-600 hover:text-blue-800">
+            <i class="fab fa-facebook fa-lg"></i>
+          </a>
+          <a href="https://api.whatsapp.com/send?text={{ request.build_absolute_uri }}" target="_blank"
+            class="text-green-500 hover:text-green-700">
+            <i class="fab fa-whatsapp fa-lg"></i>
+          </a>
+          <a href="https://www.linkedin.com/shareArticle?mini=true&url={{ request.build_absolute_uri }}" target="_blank"
+            class="text-blue-500 hover:text-blue-700">
+            <i class="fab fa-linkedin fa-lg"></i>
+          </a>
+          <a href="mailto:?subject=Terrain intéressant&body=Regarde ce terrain : {{ request.build_absolute_uri }}"
+            class="text-gray-600 hover:text-gray-800">
+            <i class="fas fa-envelope fa-lg"></i>
+          </a>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+{% endblock %}

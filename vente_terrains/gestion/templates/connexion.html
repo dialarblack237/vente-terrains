@@ -1,0 +1,141 @@
+{% extends 'base.html' %}
+{% load static %}
+{% load widget_tweaks %}
+{% block content %}
+{% if messages %}
+  <div class="mb-4">
+    {% for message in messages %}
+      <div class="px-4 py-2 rounded text-sm
+                  {% if message.tags == 'success' %}
+                    bg-green-100 text-green-800
+                  {% elif message.tags == 'error' %}
+                    bg-red-100 text-red-800
+                  {% else %}
+                    bg-blue-100 text-blue-800
+                  {% endif %}">
+        {{ message }}
+      </div>
+    {% endfor %}
+  </div>
+{% endif %}
+
+<div class="container max-w-xl mx-auto py-12 px-6">
+  <div class="bg-white rounded-xl shadow-lg p-8">
+    
+    <!-- Onglets -->
+    <div class="flex justify-center space-x-6 mb-8">
+      <button id="btn-login" class="text-lg font-semibold text-green-700 border-b-2 border-green-700 px-4 py-2 transition">Se connecter</button>
+      <button id="btn-register" class="text-lg font-semibold text-gray-500 hover:text-green-700 px-4 py-2 transition">Créer un compte</button>
+    </div>
+
+    <!-- Formulaire de Connexion -->
+    <div id="login-form">
+      <form method="post" class="space-y-4">
+        {% csrf_token %}
+        <div>
+          <label class="block text-sm font-medium text-gray-700 mb-1">{{ connexion_form.email.label }}</label>
+          {{ connexion_form.email|add_class:"w-full border-gray-300 rounded-md shadow-sm focus:border-green-600 focus:ring focus:ring-green-200" }}
+        </div>
+
+        <div>
+          <label class="block text-sm font-medium text-gray-700 mb-1">{{ connexion_form.password.label }}</label>
+          {{ connexion_form.password|add_class:"w-full border-gray-300 rounded-md shadow-sm focus:border-green-600 focus:ring focus:ring-green-200" }}
+        </div>
+
+        <div class="flex justify-between items-center text-sm text-gray-600">
+          <label class="flex items-center space-x-2">
+            <input type="checkbox" class="rounded border-gray-300 text-green-600 focus:ring-green-500"> 
+            <span>Se souvenir de moi</span>
+          </label>
+          <a href="#" class="text-blue-600 hover:underline">Mot de passe oublié ?</a>
+        </div>
+
+        <button type="submit" name="login_submit" class="w-full bg-green-600 hover:bg-green-700 text-white py-2 rounded-md font-semibold transition">
+          Connexion
+        </button>
+      </form>
+    </div>
+
+    <!-- Formulaire d'inscription -->
+<div id="register-form" class="hidden">
+  <form method="post" class="space-y-4">
+    {% csrf_token %}
+    
+    <div>
+      <label class="block text-sm font-medium text-gray-700 mb-1">{{ inscription_form.username.label }}</label>
+      {{ inscription_form.username|add_class:"w-full border-gray-300 rounded-md shadow-sm focus:border-green-600 focus:ring focus:ring-green-200" }}
+    </div>
+
+    <div>
+      <label class="block text-sm font-medium text-gray-700 mb-1">{{ inscription_form.first_name.label }}</label>
+      {{ inscription_form.first_name|add_class:"w-full border-gray-300 rounded-md shadow-sm focus:border-green-600 focus:ring focus:ring-green-200" }}
+    </div>
+
+    <div>
+      <label class="block text-sm font-medium text-gray-700 mb-1">{{ inscription_form.last_name.label }}</label>
+      {{ inscription_form.last_name|add_class:"w-full border-gray-300 rounded-md shadow-sm focus:border-green-600 focus:ring focus:ring-green-200" }}
+    </div>
+
+    <div>
+      <label class="block text-sm font-medium text-gray-700 mb-1">{{ inscription_form.email.label }}</label>
+      {{ inscription_form.email|add_class:"w-full border-gray-300 rounded-md shadow-sm focus:border-green-600 focus:ring focus:ring-green-200" }}
+    </div>
+
+    <div>
+      <label class="block text-sm font-medium text-gray-700 mb-1">{{ inscription_form.password1.label }}</label>
+      {{ inscription_form.password1|add_class:"w-full border-gray-300 rounded-md shadow-sm focus:border-green-600 focus:ring focus:ring-green-200" }}
+    </div>
+
+    <div>
+      <label class="block text-sm font-medium text-gray-700 mb-1">{{ inscription_form.password2.label }}</label>
+      {{ inscription_form.password2|add_class:"w-full border-gray-300 rounded-md shadow-sm focus:border-green-600 focus:ring focus:ring-green-200" }}
+    </div>
+
+    <button type="submit" name="register_submit" class="w-full bg-green-600 hover:bg-green-700 text-white py-2 rounded-md font-semibold transition">
+      Créer un compte
+    </button>
+  </form>
+</div>
+
+
+    <!-- Connexion sociale -->
+    <div class="mt-8 text-center">
+      <p class="text-sm text-gray-500 mb-3">Ou se connecter avec</p>
+      <div class="flex justify-center gap-4">
+        <a href="#" class="bg-blue-600 hover:bg-blue-700 text-white px-4 py-2 rounded-md">Facebook</a>
+        <a href="#" class="bg-red-500 hover:bg-red-600 text-white px-4 py-2 rounded-md">Google</a>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+  const loginBtn = document.getElementById("btn-login");
+  const registerBtn = document.getElementById("btn-register");
+  const loginForm = document.getElementById("login-form");
+  const registerForm = document.getElementById("register-form");
+
+  function showLogin() {
+    loginForm.classList.remove("hidden");
+    registerForm.classList.add("hidden");
+    loginBtn.classList.add("text-green-700", "border-b-2", "border-green-700");
+    registerBtn.classList.remove("text-green-700", "border-b-2", "border-green-700");
+  }
+
+  function showRegister() {
+    loginForm.classList.add("hidden");
+    registerForm.classList.remove("hidden");
+    registerBtn.classList.add("text-green-700", "border-b-2", "border-green-700");
+    loginBtn.classList.remove("text-green-700", "border-b-2", "border-green-700");
+  }
+
+  loginBtn.addEventListener("click", showLogin);
+  registerBtn.addEventListener("click", showRegister);
+
+  if (window.location.hash === "#register") {
+    showRegister();
+  } else {
+    showLogin();
+  }
+</script>
+{% endblock %}

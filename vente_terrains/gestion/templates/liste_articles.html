@@ -1,0 +1,65 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Blog - Articles{% endblock %}
+
+{% block content %}
+<section class="bg-white py-12">
+  <div class="container mx-auto px-4">
+    <h1 class="text-3xl font-bold text-center mb-10">📚 Notre blog</h1>
+
+    <!-- Filtres & Recherche -->
+    <form method="get" class="flex flex-col md:flex-row gap-4 mb-8">
+      <input type="text" name="q" value="{{ search_query }}" placeholder="Rechercher un article..."
+             class="flex-1 p-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-green-600">
+
+      <select name="categorie" class="p-2 border border-gray-300 rounded-lg">
+        <option value="">Toutes les catégories</option>
+        {% for cat in categories %}
+          <option value="{{ cat.id }}" {% if selected_categorie == cat.id|stringformat:"s" %}selected{% endif %}>{{ cat.nom }}</option>
+        {% endfor %}
+      </select>
+
+      <button type="submit"
+              class="bg-green-700 text-white px-4 py-2 rounded-lg hover:bg-green-800 transition">Rechercher</button>
+    </form>
+
+    <!-- Grille d’articles -->
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+      {% for article in page_obj %}
+      <div class="bg-gray-50 rounded-lg shadow hover:shadow-md transition overflow-hidden">
+        <img 
+          src="{% if article.image %}{{ article.image.url }}{% else %}{% static 'images/default_image.png' %}{% endif %}" 
+          alt="{{ article.titre }}" 
+          class="w-full h-48 object-cover">
+        <div class="p-4">
+          <h2 class="text-xl font-semibold text-gray-800 mb-2">{{ article.titre }}</h2>
+          <p class="text-sm text-gray-600 mb-3">{{ article.truncated_contenu }}</p>
+          <p class="text-xs text-gray-500 mb-4">Publié le {{ article.date_publication|date:"d M Y" }}</p>
+          <a href="{% url 'detail_article' article.slug %}" class="text-green-700 font-medium hover:underline">Lire l’article →</a>
+        </div>
+      </div>
+      {% empty %}
+        <p class="text-center text-gray-600 col-span-3">Aucun article trouvé.</p>
+      {% endfor %}
+    </div>
+
+    <!-- Pagination -->
+    {% if page_obj.has_other_pages %}
+    <div class="mt-10 flex justify-center space-x-2">
+      {% if page_obj.has_previous %}
+        <a href="?{% if search_query %}q={{ search_query }}&{% endif %}{% if selected_categorie %}categorie={{ selected_categorie }}&{% endif %}page={{ page_obj.previous_page_number }}"
+           class="px-4 py-2 bg-gray-200 rounded hover:bg-gray-300">← Précédent</a>
+      {% endif %}
+
+      <span class="px-4 py-2 bg-gray-100 rounded text-gray-700">Page {{ page_obj.number }} / {{ page_obj.paginator.num_pages }}</span>
+
+      {% if page_obj.has_next %}
+        <a href="?{% if search_query %}q={{ search_query }}&{% endif %}{% if selected_categorie %}categorie={{ selected_categorie }}&{% endif %}page={{ page_obj.next_page_number }}"
+           class="px-4 py-2 bg-gray-200 rounded hover:bg-gray-300">Suivant →</a>
+      {% endif %}
+    </div>
+    {% endif %}
+  </div>
+</section>
+{% endblock %}

@@ -1,0 +1,24 @@
+{% load static %}
+
+<section class="bg-gray-50 py-12 px-4">
+  <div class="max-w-6xl mx-auto">
+    <h2 class="text-2xl font-semibold text-center mb-8">À lire sur notre blog</h2>
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+      {% for article in articles %}
+      <div class="bg-white rounded-lg shadow hover:shadow-md">
+        {% if article.image and article.image.url %}
+          <img src="{{ article.image.url }}" alt="{{ article.titre }}" class="h-40 w-full object-cover rounded-t-lg">
+        {% else %}
+          <img src="{% static 'images/default_image.png' %}" alt="Image par défaut" class="h-40 w-full object-cover rounded-t-lg">
+        {% endif %}
+        <div class="p-4">
+          <h3 class="text-lg font-semibold">{{ article.titre }}</h3>
+          <p class="text-sm text-gray-600">{{ article.contenu|truncatechars:100 }}</p>
+          <p class="text-xs text-gray-500 mt-2">{{ article.date_publication|date:"d M Y" }}</p>
+          <a href="{% url 'detail_article' article.slug %}" class="text-[#2E7D32] text-sm font-semibold mt-3 inline-block">Lire l’article</a>
+        </div>
+      </div>
+      {% endfor %}
+    </div>
+  </div>
+</section>

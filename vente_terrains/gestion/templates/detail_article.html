@@ -1,0 +1,149 @@
+{% extends 'base.html' %}
+{% load static %}
+{% load widget_tweaks %}
+{% block title %}{{ article.seo_title|default:article.titre }}{% endblock %}
+{% block meta_description %}{{ article.seo_description }}{% endblock %}
+
+{% block content %}
+<section class="relative bg-gray-100">
+  {% if article.image %}
+  <div class="h-64 bg-cover bg-center" style="background-image: url('{{ article.image.url }}');">
+    <div class="bg-black bg-opacity-50 h-full flex items-center justify-center">
+      <h1 class="text-white text-4xl font-bold text-center">{{ article.titre }}</h1>
+    </div>
+  </div>
+  {% else %}
+  <div class="h-64 bg-cover bg-center" style="background-image: url('{% static " images/default_image.png" %}');">
+    <div class="bg-black bg-opacity-50 h-full flex items-center justify-center">
+      <h1 class="text-white text-4xl font-bold text-center">{{ article.titre }}</h1>
+    </div>
+  </div>
+  {% endif %}
+</section>
+
+<section class="container mx-auto py-10 px-4 max-w-3xl">
+  <div class="text-sm text-gray-500 mb-4">
+    Publié le {{ article.date_publication|date:"d F Y" }} par {{ article.auteur }}
+    {% if article.categorie.all %}
+    | Catégories : {{ article.categorie.all|join:", " }}
+    {% endif %}
+    | {{ article.vues }} vues
+  </div>
+
+  <div class="prose max-w-none mb-6">
+    {{ article.contenu|safe }}
+  </div>
+
+  <!-- Réseaux sociaux et likes -->
+  <div class="flex items-center gap-4 mt-6 mb-8">
+     <!-- Partage réseaux sociaux -->
+      <div class="mt-6">
+        <p class="text-gray-700 font-semibold mb-2">Partager cet article :</p>
+        <div class="flex space-x-3">
+          <a href="https://www.facebook.com/sharer/sharer.php?u={{ request.build_absolute_uri }}" target="_blank"
+            class="text-blue-600 hover:text-blue-800">
+            <i class="fab fa-facebook fa-lg"></i>
+          </a>
+          <a href="https://api.whatsapp.com/send?text={{ request.build_absolute_uri }}" target="_blank"
+            class="text-green-500 hover:text-green-700">
+            <i class="fab fa-whatsapp fa-lg"></i>
+          </a>
+          <a href="https://www.linkedin.com/shareArticle?mini=true&url={{ request.build_absolute_uri }}" target="_blank"
+            class="text-blue-500 hover:text-blue-700">
+            <i class="fab fa-linkedin fa-lg"></i>
+          </a>
+          <a href="mailto:?subject=Terrain intéressant&body=Regarde ce terrain : {{ request.build_absolute_uri }}"
+            class="text-gray-600 hover:text-gray-800">
+            <i class="fas fa-envelope fa-lg"></i>
+          </a>
+        </div>
+      </div>
+    <!-- Système de like -->
+    <form method="post" action="{% url 'like_article' article.slug %}" class="ml-auto">
+      {% csrf_token %}
+      <button type="submit" class="text-red-500 hover:scale-110 transition duration-200">
+        ❤️ {{ article.likes }} j'aime
+      </button>
+    </form>
+  </div>
+
+  <!-- Commentaires -->
+  <div class="mt-10">
+    <h3 class="text-xl font-semibold mb-4">Commentaires récents</h3>
+
+    {% for commentaire in commentaires %}
+    <div class="mb-4 p-4 bg-gray-100 rounded">
+      <div class="flex items-center mb-2">
+        {% if commentaire.utilisateur.profil.photo %}
+        <img src="{{ commentaire.utilisateur.profil.photo.url }}" class="w-8 h-8 rounded-full mr-2" alt="Avatar">
+        {% else %}
+        <img src="{% static 'images/default_profile_image.png' %}" class="w-8 h-8 rounded-full mr-2" alt="Avatar">
+        {% endif %}
+        <div class="text-sm text-gray-700">
+          {{ commentaire.utilisateur.username }} —
+          <span class="text-gray-500 text-xs">{{ commentaire.date|date:"d M Y à H:i" }}</span>
+        </div>
+      </div>
+      <div class="text-gray-800">{{ commentaire.contenu|safe }}</div>
+    </div>
+    {% empty %}
+    <p class="text-gray-600">Aucun commentaire pour le moment.</p>
+    {% endfor %}
+  </div>
+
+  <!-- Formulaire de commentaire -->
+  {% if user.is_authenticated %}
+  <div class="mt-8">
+    <h3 class="text-lg font-semibold mb-2">Laisser un commentaire</h3>
+   <form method="post" class="space-y-4">
+  {% csrf_token %}
+
+  <div>
+    <label for="{{ commentaire_form.contenu.id_for_label }}" class="block text-sm font-medium text-gray-700">
+      Votre commentaire
+    </label>
+    {{ commentaire_form.contenu|add_class:"mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-green-500 focus:ring-green-500 sm:text-sm" }}
+    {% if commentaire_form.contenu.errors %}
+      <p class="text-sm text-red-600 mt-1">{{ commentaire_form.contenu.errors.0 }}</p>
+    {% endif %}
+  </div>
+
+  <button type="submit"
+          class="bg-green-600 text-white px-6 py-2 rounded hover:bg-green-700 transition">
+    Publier
+  </button>
+</form>
+
+  </div>
+  {% else %}
+  <p class="mt-6 text-gray-700">Veuillez <a href="{% url 'connexion' %}" class="text-green-600 underline">vous
+      connecter</a> pour commenter cet article.</p>
+  {% endif %}
+
+  <!-- Articles similaires -->
+  <div class="mt-12">
+    <h3 class="text-xl font-semibold mb-4">Articles similaires</h3>
+    <div class="grid md:grid-cols-2 gap-6">
+      {% for art in articles_similaires %}
+      <div class="bg-white shadow rounded overflow-hidden">
+        {% if art.image %}
+        <img src="{{ art.image.url }}" class="h-40 w-full object-cover" alt="{{ art.titre }}">
+        {% else %}
+        <img src="{% static 'images/default_image.png' %}" class="h-40 w-full object-cover" alt="Image par défaut">
+        {% endif %}
+        <div class="p-4">
+          <h4 class="text-lg font-bold">{{ art.titre }}</h4>
+          <p class="text-sm text-gray-600">
+            {{ art.seo_description|default:art.contenu|truncatechars:100 }}
+          </p>
+          <a href="{% url 'detail_article' art.slug %}" class="text-green-700 hover:underline mt-2 inline-block">Lire
+            l’article</a>
+        </div>
+      </div>
+      {% empty %}
+      <p>Aucun article similaire.</p>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+{% endblock %}

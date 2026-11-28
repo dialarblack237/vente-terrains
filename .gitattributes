@@ -1,0 +1,7 @@
+# Normalise line endings (Windows CRLF <-> Linux/macOS LF)
+* text=auto
+*.py text eol=lf
+*.html text eol=lf
+*.md text eol=lf
+*.png binary
+*.jpg binary

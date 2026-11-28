@@ -1,0 +1,32 @@
+# --- Python ---
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.coverage
+htmlcov/
+
+# --- Virtual environments (never commit these!) ---
+env/
+venv/
+.venv/
+
+# --- Secrets & local config ---
+.env
+.env.*
+!.env.example
+
+# --- Django ---
+db.sqlite3
+db.sqlite3-journal
+*.log
+staticfiles/
+# User uploads (photos, avatars...) stay out of Git; keep the folder itself
+vente_terrains/media/*
+!vente_terrains/media/.gitkeep
+
+# --- Editors / OS ---
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db

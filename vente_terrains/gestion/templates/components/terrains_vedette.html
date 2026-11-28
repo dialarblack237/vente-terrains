@@ -1,0 +1,25 @@
+{% load static %}
+<section class="py-12 px-4">
+  <div class="max-w-6xl mx-auto">
+    <h2 class="text-2xl font-semibold text-center mb-8">Nos terrains les plus populaires</h2>
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+      {% for terrain in terrains %}
+        <div class="bg-white rounded-lg shadow hover:shadow-lg transition">
+          {% if terrain.images.first %}
+            <img src="{{ terrain.images.first.image.url }}" alt="{{ terrain.titre }}" class="h-48 w-full object-cover rounded-t-lg">
+          {% else %}
+            <img src="{% static 'images/default_image.png' %}" alt="Image par défaut" class="h-48 w-full object-cover rounded-t-lg">
+          {% endif %}
+          <div class="p-4">
+            <h3 class="font-semibold text-lg">{{ terrain.titre }}</h3>
+            <p class="text-green-700 font-bold">{{ terrain.prix|floatformat:0 }} FCFA</p>
+            <p class="text-sm mt-2">
+              {% if terrain.statut == 'disponible' %} ✅ Disponible {% else %} ⚠ Réservé {% endif %}
+            </p>
+            <a href="{% url 'detail_terrain' terrain.slug %}" class="inline-block mt-4 text-sm text-[#2E7D32] font-semibold">Voir</a>
+          </div>
+        </div>
+      {% endfor %}
+    </div>
+  </div>
+</section>

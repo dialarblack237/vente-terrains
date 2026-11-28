@@ -1,0 +1,62 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block content %}
+
+<div class="container mx-auto py-10 px-4 max-w-lg bg-white rounded-xl shadow p-6">
+    <h2 class="text-2xl font-bold mb-6">Modifier mon profil</h2>
+
+    {% if messages %}
+      <ul class="mb-4">
+        {% for message in messages %}
+          <li class="text-sm {% if message.tags == 'error' %}text-red-600{% else %}text-green-600{% endif %}">{{ message }}</li>
+        {% endfor %}
+      </ul>
+    {% endif %}
+
+    <form method="post" enctype="multipart/form-data"  action="{% url 'modifier_profil' %}" class="space-y-4">
+        {% csrf_token %}
+        <div>
+            <label class="block font-semibold mb-1" for="id_first_name">Prénom</label>
+            {{ user_form.first_name }}
+            {% if user_form.first_name.errors %}
+                <p class="text-red-600 text-sm">{{ user_form.first_name.errors }}</p>
+            {% endif %}
+        </div>
+        <div>
+            <label class="block font-semibold mb-1" for="id_last_name">Nom</label>
+            {{ user_form.last_name }}
+            {% if user_form.last_name.errors %}
+                <p class="text-red-600 text-sm">{{ user_form.last_name.errors }}</p>
+            {% endif %}
+        </div>
+        <div>
+            <label class="block font-semibold mb-1" for="id_email">Email</label>
+            {{ user_form.email }}
+            {% if user_form.email.errors %}
+                <p class="text-red-600 text-sm">{{ user_form.email.errors }}</p>
+            {% endif %}
+        </div>
+        <div>
+            <label class="block font-semibold mb-1" for="id_telephone">Téléphone</label>
+            {{ profil_form.telephone }}
+            {% if profil_form.telephone.errors %}
+                <p class="text-red-600 text-sm">{{ profil_form.telephone.errors }}</p>
+            {% endif %}
+        </div>
+        <div>
+            <label class="block font-semibold mb-1" for="id_photo">Photo de profil</label>
+            {% if profil.photo %}
+                <img src="{{ profil.photo.url }}" alt="Photo actuelle" class="w-24 h-24 rounded-full mb-2 object-cover">
+            {% endif %}
+            {{ profil_form.photo }}
+            {% if profil_form.photo.errors %}
+                <p class="text-red-600 text-sm">{{ profil_form.photo.errors }}</p>
+            {% endif %}
+        </div>
+
+        <button type="submit" class="bg-green-600 text-white px-4 py-2 rounded hover:bg-green-700 uppercase font-semibold">Enregistrer</button>
+        <a href="{% url 'espace_client' %}" class="ml-4 text-green-700 hover:underline">Annuler</a>
+    </form>
+</div>
+{% endblock %}

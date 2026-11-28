@@ -1,0 +1,70 @@
+{% load static %}
+
+<footer class="bg-[#F5F5F5] text-[#757575] py-10 mt-12">
+  <div class="container mx-auto grid grid-cols-1 md:grid-cols-4 gap-6 px-4">
+
+    <!-- À propos -->
+    <div>
+      {% with 'images/logo.png' as logo_path %}
+        <img src="{% static logo_path %}" onerror="this.onerror=null; this.src='{% static 'images/default_image.png' %}'"
+             alt="Logo" class="h-10 mb-2">
+      {% endwith %}
+      <p class="text-sm">Nous aidons les particuliers à acquérir des terrains en toute sécurité et transparence.</p>
+    </div>
+
+    <!-- Liens rapides -->
+    <div>
+      <h3 class="font-semibold mb-2">Liens utiles</h3>
+      <ul class="space-y-1 text-sm">
+        <li><a href="{% url 'liste_terrains' %}" class="hover:text-[#2E7D32]">Terrains</a></li>
+        <li><a href="{% url 'liste_articles' %}" class="hover:text-[#2E7D32]">Blog</a></li>
+        <li><a href="{% url 'contact' %}" class="hover:text-[#2E7D32]">Contact</a></li>
+        <li><a href="{% url 'connexion' %}" class="hover:text-[#2E7D32]">Connexion</a></li>
+      </ul>
+    </div>
+
+    <!-- Contact -->
+    <div>
+      <h3 class="font-semibold mb-2">Contact</h3>
+      <ul class="text-sm space-y-1">
+        <li>📧 contact@votresite.com</li>
+        <li>📞 +237 6XX XX XX XX</li>
+        <li>🏢 Douala, Cameroun</li>
+      </ul>
+    </div>
+
+    <!-- Newsletter + Réseaux sociaux -->
+    <div>
+      <h3 class="font-semibold mb-2">Newsletter</h3>
+      <form method="POST" action="{% url 'accueil' %}">
+        {% csrf_token %}
+        <input type="email" name="email" placeholder="Votre email" class="w-full border px-3 py-2 rounded mb-4">
+        <button type="submit" class="w-full bg-[#2E7D32] text-white py-2 rounded hover:bg-green-800">S’abonner</button>
+      </form>
+
+      <h3 class="font-semibold mt-6 mb-2">Suivez-nous</h3>
+      <div class="flex space-x-4 text-[#757575]">
+        <a href="https://facebook.com/votresite" target="_blank" rel="noopener" aria-label="Facebook" class="hover:text-[#64B5F6]">
+          <i class="fab fa-facebook-f text-xl"></i>
+        </a>
+        <a href="https://instagram.com/votresite" target="_blank" rel="noopener" aria-label="Instagram" class="hover:text-[#64B5F6]">
+          <i class="fab fa-instagram text-xl"></i>
+        </a>
+        <a href="https://linkedin.com/company/votresite" target="_blank" rel="noopener" aria-label="LinkedIn" class="hover:text-[#64B5F6]">
+          <i class="fab fa-linkedin-in text-xl"></i>
+        </a>
+        <a href="https://wa.me/2376XXXXXXX" target="_blank" rel="noopener" aria-label="WhatsApp" class="hover:text-[#64B5F6]">
+          <i class="fab fa-whatsapp text-xl"></i>
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <div class="text-center mt-6 text-sm text-gray-500">
+    © 2025 VenteTerrains. Tous droits réservés.
+    <span class="mx-2">|</span>
+    <a href="{% url 'mentions_legales' %}" class="hover:text-[#2E7D32]">Mentions légales</a>
+    <span class="mx-2">|</span>
+    <a href="{% url 'politique_confidentialite' %}" class="hover:text-[#2E7D32]">Politique de confidentialité</a>
+  </div>
+</footer>

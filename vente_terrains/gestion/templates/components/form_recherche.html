@@ -1,0 +1,22 @@
+<section class="bg-gray-100 py-8 px-4">
+  <div class="max-w-5xl mx-auto bg-white p-6 rounded-lg shadow">
+    <form method="GET" action="{% url 'liste_terrains' %}" class="grid grid-cols-1 md:grid-cols-4 gap-4">
+      <!-- Localisation -->
+      <input type="text" name="localisation" placeholder="📍 Localisation" class="border rounded px-3 py-2 w-full">
+
+      <!-- Superficie -->
+      <select name="superficie" class="border rounded px-3 py-2 w-full">
+        <option value="">📏 Superficie</option>
+        <option value="-500">&lt; 500 m²</option>
+        <option value="500-1000">500 – 1000 m²</option>
+        <option value="1000+">&gt; 1000 m²</option>
+      </select>
+
+      <!-- Prix max -->
+      <input type="number" name="prix_max" placeholder="💰 Prix max" class="border rounded px-3 py-2 w-full">
+
+      <!-- Bouton -->
+      <button type="submit" class="bg-[#2E7D32] text-white uppercase font-semibold rounded px-4 py-2 hover:bg-green-800">Rechercher</button>
+    </form>
+  </div>
+</section>
