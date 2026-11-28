@@ -1,4 +1,4 @@
-# 🏞️ Vente Terrains
+#  Vente Terrains
 
 [![CI](https://github.com/dialablack237/vente-terrains/actions/workflows/ci.yml/badge.svg)](https://github.com/dialablack237/vente-terrains/actions/workflows/ci.yml)
 ![Python](https://img.shields.io/badge/python-3.12%20|%203.13-blue)
@@ -14,7 +14,7 @@ available plots, read the agency's blog, contact the team and create a client ac
 
 ---
 
-## ✨ Features
+##  Features
 
 **Public site**
 - Home page with featured plots, latest articles and a "why choose us" section
@@ -38,7 +38,7 @@ available plots, read the agency's blog, contact the team and create a client ac
 
 ---
 
-## 🧰 Tech stack
+##  Tech stack
 
 | Layer | Technology |
 |-------|------------|
@@ -53,7 +53,7 @@ available plots, read the agency's blog, contact the team and create a client ac
 
 ---
 
-## 🚀 Getting started
+##  Getting started
 
 ### Prerequisites
 - Python 3.12 or 3.13
@@ -109,12 +109,12 @@ python manage.py runserver
 | http://127.0.0.1:8000/ | Public website |
 | http://127.0.0.1:8000/admin/ | Admin dashboard |
 
-> 💡 In the admin, add a few **Terrains** (tick *Est vedette* to feature them on the home page),
+>  In the admin, add a few **Terrains** (tick *Est vedette* to feature them on the home page),
 > some **Catégories** and **Articles** (set status to *Publié*) to see the site come alive.
 
 ---
 
-## ⚙️ Configuration
+##  Configuration
 
 All settings come from environment variables (loaded from `.env`):
 
@@ -130,7 +130,7 @@ All settings come from environment variables (loaded from `.env`):
 
 ---
 
-## 🧪 Running the tests
+##  Running the tests
 
 ```bash
 cd vente_terrains
@@ -140,7 +140,7 @@ Tests also run automatically on every push through GitHub Actions (`.github/work
 
 ---
 
-## 🗂️ Project structure
+##  Project structure
 
 ```
 vente-terrains/
@@ -163,7 +163,7 @@ vente-terrains/
 
 ---
 
-## 🗄️ Data model
+##  Data model
 
 ```mermaid
 erDiagram
@@ -189,7 +189,7 @@ Standalone models: `Equipe` (team members), `Temoin` (testimonials), `MessageCon
 
 ---
 
-## 🌐 Main routes
+##  Main routes
 
 | Route | Name | Description |
 |-------|------|-------------|
@@ -205,7 +205,7 @@ Standalone models: `Equipe` (team members), `Temoin` (testimonials), `MessageCon
 
 ---
 
-## ⚠️ Known issues / roadmap
+##  Known issues / roadmap
 
 This project is a work in progress. Known items to address:
 
@@ -230,7 +230,7 @@ This project is a work in progress. Known items to address:
 
 ---
 
-## 📖 Glossary
+##  Glossary
 
 | French | English |
 |--------|---------|
@@ -245,14 +245,14 @@ This project is a work in progress. Known items to address:
 
 ---
 
-## 🤝 Contributing
+##  Contributing
 
 See [CONTRIBUTING.md](CONTRIBUTING.md). Security issues: see [SECURITY.md](SECURITY.md).
 
-## 📄 License
+##  License
 
 Released under the [MIT License](LICENSE).
 
-## 👤 Author
+##  Author
 
-**dialablack237** – [github.com/dialablack237](https://github.com/dialablack237)
+**Alvares Arcel DIFFOUO** – [github.com/dialablack237](https://github.com/dialablack237)
